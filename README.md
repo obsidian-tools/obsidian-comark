@@ -8,7 +8,7 @@ Works in Reading view and Live Preview. In Source mode, Comark syntax is only hi
 
 ## Syntax
 
-```md
+~~~md
 ::card{title="My Card" variant="accent"}
 ```yaml [props]
 tags: [a, b]          # typed props (arrays, objects, numbers)
@@ -27,7 +27,7 @@ Inline :badge[New]{color="green"}, a [span]{.cls style="color: red"},
 
 # Heading {#custom-id}
 A paragraph with attributes {data-x="1"}
-```
+~~~
 
 - `:prop="frontmatter.x"` binds to the note's frontmatter (`props.x` reads the parent component's props).
 - A standalone `:name` (without `[...]` or `{...}`) only counts as a component when a component

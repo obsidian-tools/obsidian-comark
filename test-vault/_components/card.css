@@ -1,0 +1,15 @@
+/* Obsidian's CSS variables reach inside components, so they follow your theme. */
+.card {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	background: var(--background-secondary);
+	margin: 0.75em 0;
+	overflow: hidden;
+}
+.card.accent { border-color: var(--interactive-accent); }
+header { display: flex; gap: 0.5em; align-items: center; padding: 0.5em 0.9em; border-bottom: 1px solid var(--background-modifier-border); }
+header:empty { display: none; }
+header.clickable { cursor: pointer; }
+.chevron { margin-left: auto; color: var(--text-muted); }
+.body { padding: 0.25em 0.9em; }
+footer { padding: 0.4em 0.9em; font-size: var(--font-smaller); color: var(--text-muted); border-top: 1px solid var(--background-modifier-border); }

@@ -1,0 +1,124 @@
+/* ---------- Reading view ---------- */
+/* Sections swallowed by a component rendered earlier. Not display:none: Obsidian measures
+   section offsets to virtualise long notes, and hidden elements report offsetTop 0. */
+.comark-hidden-section {
+	height: 0;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+}
+
+.comark-host.comark-block {
+	display: block;
+	margin: 0.5em 0;
+}
+
+.comark-slot > :first-child {
+	margin-top: 0;
+}
+.comark-slot > :last-child {
+	margin-bottom: 0;
+}
+
+/* Unknown components: show the structure so nothing is lost. */
+.comark-unknown {
+	border: 1px dashed var(--background-modifier-border-hover);
+	border-radius: var(--radius-m);
+	padding: 0.25em 0.9em 0.4em;
+	margin: 0.5em 0;
+	position: relative;
+}
+.comark-unknown-label,
+.comark-unknown-slot-label {
+	font-family: var(--font-monospace);
+	font-size: var(--font-smallest);
+	color: var(--text-faint);
+}
+.comark-unknown-slot + .comark-unknown-slot {
+	border-top: 1px dashed var(--background-modifier-border);
+	margin-top: 0.4em;
+}
+.comark-unknown-inline {
+	font-family: var(--font-monospace);
+	font-size: 0.9em;
+	padding: 0 0.3em;
+	border: 1px dashed var(--background-modifier-border-hover);
+	border-radius: var(--radius-s);
+}
+
+/* ---------- Live Preview ---------- */
+.comark-lp-block {
+	position: relative;
+	padding: 0.1em 0;
+}
+.comark-lp-block .comark-edit-button {
+	position: absolute;
+	top: 0.25em;
+	right: 0.25em;
+	opacity: 0;
+	cursor: pointer;
+	color: var(--text-muted);
+	padding: 0.2em;
+	border-radius: var(--radius-s);
+	z-index: 1;
+}
+.comark-lp-block:hover .comark-edit-button {
+	opacity: 1;
+}
+.comark-lp-block .comark-edit-button:hover {
+	background: var(--background-modifier-hover);
+}
+
+/* Source while editing a component. */
+.cm-line.comark-src {
+	box-shadow: inset 2px 0 0 var(--background-modifier-border-hover);
+}
+.cm-line.comark-src.comark-depth-1 {
+	box-shadow: inset 2px 0 0 var(--background-modifier-border-hover), inset 6px 0 0 transparent, inset 8px 0 0 var(--background-modifier-border);
+}
+.cm-line.comark-src-open,
+.cm-line.comark-src-close,
+.cm-line.comark-src-slot {
+	color: var(--text-accent);
+	font-family: var(--font-monospace);
+	font-size: var(--font-smaller);
+}
+
+.comark-syntax {
+	color: var(--text-faint);
+	font-family: var(--font-monospace);
+	font-size: 0.9em;
+}
+.comark-syntax-name {
+	color: var(--text-accent);
+}
+.comark-syntax-attrs {
+	color: var(--text-muted);
+}
+
+/* Slot markdown is wrapped per run; keep it layout-neutral. */
+.comark-md {
+	display: contents;
+}
+.comark-slot > .comark-md:first-child > :first-child {
+	margin-top: 0;
+}
+.comark-slot > .comark-md:last-child > :last-child {
+	margin-bottom: 0;
+}
+
+/* The editor styles `[text]` as a bare link; for a rendered `[text]{...}` span it is not one. */
+.cm-line .cm-hmd-barelink:has(> .comark-span-rendered) {
+	color: var(--text-normal) !important;
+	text-decoration: none !important;
+	cursor: text;
+}
+/* Obsidian doesn't hide `**` etc. inside a bare link; hide them inside a rendered span. */
+.cm-formatting:has(> .comark-span-rendered) {
+	display: none;
+}
+/* Emphasis wrongly opened by `_` inside `{target="_blank"}` (see opensEmphasis). */
+.comark-no-emphasis {
+	font-style: normal;
+	font-weight: normal;
+}

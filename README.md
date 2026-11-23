@@ -1,4 +1,6 @@
-# Comark for Obsidian
+# obsidian-comark
+
+An Obsidian plugin (id `comark`, shown as **Comark**).
 
 Adds [Comark](https://comark.dev) syntax to Obsidian without changing any Obsidian syntax:
 block and inline components, attributes, and spans. Components are **Preact + htm** modules
@@ -103,5 +105,7 @@ e2e/reload.sh     # rebuild + reload the plugin there
 node e2e/cdp.mjs eval "$(cat e2e/scenarios.js)"   # end-to-end checks
 ```
 
-To install in a vault: copy `main.js`, `manifest.json` and `styles.css` to
+To install in a vault, build, then copy (or symlink) `main.js`, `manifest.json` and `styles.css` to
 `<vault>/.obsidian/plugins/comark/` and enable **Comark** under Community plugins.
+With the [Hot Reload](https://github.com/pjeby/hot-reload) plugin, symlink the whole repo there
+instead: the `.hotreload` file makes it reload on every `npm run dev` rebuild.

@@ -5,7 +5,7 @@
   "description": "Comark syntax (components, attributes, spans) for Obsidian, with Preact + htm components loaded from your vault.",
   "type": "module",
   "scripts": {
-    "build": "node esbuild.config.mjs production",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
     "dev": "node esbuild.config.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
@@ -27,5 +27,9 @@
     "obsidian": "^1.14.4",
     "typescript": "^7.0.2",
     "vitest": "^5.1.1"
+  },
+  "main": "main.js",
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }

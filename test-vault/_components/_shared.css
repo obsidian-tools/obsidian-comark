@@ -1,0 +1,2 @@
+/* Added to every component's shadow root. */
+:host { --comark-gap: 0.5em; }

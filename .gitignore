@@ -1,0 +1,13 @@
+node_modules
+main.js
+test-vault/.obsidian/plugins/comark/main.js
+test-vault/.obsidian/workspace*.json
+.e2e
+test-vault/.obsidian/*
+!test-vault/.obsidian/community-plugins.json
+!test-vault/.obsidian/app.json
+!test-vault/.obsidian/plugins
+test-vault/.obsidian/plugins/*
+!test-vault/.obsidian/plugins/comark
+test-vault/.obsidian/plugins/comark/*
+!test-vault/.obsidian/plugins/comark/manifest.json

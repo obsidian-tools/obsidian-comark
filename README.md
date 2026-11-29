@@ -86,6 +86,17 @@ export const styles = `article { border: 1px solid var(--background-modifier-bor
   `::blockquote{…}`, `::pre{…}` put their attributes on the wrapped element, as in Comark.
 - Anything else → a dashed box showing the component name and its slots.
 
+## Settings
+
+| Setting | Default | What it does |
+|---|---|---|
+| Components folder | `_components` | Vault folder holding component files (`name.js`, `name.html`, `name.css`). Files starting with `_` are helpers. |
+| Render in Reading view | on | Render Comark components in Reading view. |
+| Render in Live Preview | on | When off, Comark syntax is only highlighted in the editor. |
+| Callout fallback | on | Render `::note`, `::tip`, `::warning`, `::callout`, `::alert`, … as Obsidian callouts when no component file defines them. |
+
+The settings tab also lists the components currently loaded.
+
 ## Known limitations
 
 - `#slot` lines are Obsidian tags too: they show in the tag pane and graph.

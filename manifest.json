@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "minAppVersion": "1.5.0",
   "description": "Comark syntax: block and inline components, attributes and spans. Components are Preact + htm modules or HTML templates kept in your vault.",
-  "author": "just-be",
+  "author": "Justin Bennett",
   "authorUrl": "https://github.com/just-be-dev",
   "isDesktopOnly": false
 }
